@@ -1,4 +1,4 @@
-## Live Demo
+## Live Demo.
 
 [Launch ResQ AI](https://resq-ai-production-e9042f14.up.railway.app)
 
