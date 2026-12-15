@@ -1,0 +1,39 @@
+{
+  "previous_file_count": 542,
+  "unchanged": 530,
+  "changed": [
+    "FINAL_RELEASE.md",
+    "README.md",
+    "START_COMPETITION.bat",
+    "backend/decision_center.py",
+    "backend/main.py",
+    "frontend/app.js",
+    "frontend/axis_additions.js",
+    "frontend/competition.js",
+    "frontend/final_release.css",
+    "frontend/final_release.js",
+    "frontend/index.html",
+    "frontend/integration.js"
+  ],
+  "added": [
+    "backend/extended_analytics.py",
+    "extended_analytics/audit.json",
+    "extended_analytics/forecast_gru.pt",
+    "extended_analytics/forecast_knn.joblib",
+    "extended_analytics/forecast_lstm.pt",
+    "extended_analytics/forecast_mlp.pt",
+    "extended_analytics/forecast_predictions.csv",
+    "extended_analytics/forecast_results.json",
+    "extended_analytics/or_shift_backtest.csv",
+    "extended_analytics/or_summary.csv",
+    "extended_analytics/risk_fit.json",
+    "extended_analytics/risk_groups.csv",
+    "extended_analytics/scaler.csv",
+    "extended_analytics/shift_series.csv",
+    "extended_analytics/verification.json",
+    "scripts/08_extended_analytics.py",
+    "tests/test_extended_analytics.py"
+  ],
+  "removed": [],
+  "original_models_unchanged": true
+}

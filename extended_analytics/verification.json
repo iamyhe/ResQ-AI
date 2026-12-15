@@ -1,0 +1,6 @@
+{
+  "passed_extended_scenarios": 48,
+  "all_counts_and_constraints": "passed",
+  "forecast_selection": "validation MAE",
+  "test_shifts": 819
+}

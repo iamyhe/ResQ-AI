@@ -1,0 +1,150 @@
+{
+  "scope": "Local isolated historical research. No active model or original files changed. No raw rows or trained model persisted. Repeat runs on the same holdout are exploratory.",
+  "country": "USA / NYC demo",
+  "timezone": "America/New_York",
+  "delay_seconds": 600.0,
+  "max_response_seconds": 14400.0,
+  "raw_rows": 20154,
+  "eligible_rows": 18678,
+  "excluded_rows": 1476,
+  "embargo_excluded": 22,
+  "splits": {
+    "train": {
+      "n": 13062,
+      "first": "2025-01-01T05:31:50+00:00",
+      "last": "2025-09-11T17:13:30+00:00",
+      "delayed_rate": 0.4516153728372378
+    },
+    "validation": {
+      "n": 2792,
+      "first": "2025-09-11T21:30:50+00:00",
+      "last": "2025-11-06T13:27:38+00:00",
+      "delayed_rate": 0.5085959885386819
+    },
+    "test": {
+      "n": 2802,
+      "first": "2025-11-06T17:38:23+00:00",
+      "last": "2026-01-01T04:51:06+00:00",
+      "delayed_rate": 0.5339043540328337
+    }
+  },
+  "features": [
+    "hour",
+    "weekday",
+    "month",
+    "minute",
+    "severity",
+    "region",
+    "call_type"
+  ],
+  "selected": "LightGBM",
+  "models": {
+    "Majority baseline": {
+      "validation": {
+        "accuracy": 0.49140401146131807,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.5085959885386819,
+        "confusion_matrix": [
+          [
+            1372,
+            0
+          ],
+          [
+            1420,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "n": 2792
+      },
+      "test": {
+        "accuracy": 0.4660956459671663,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.5339043540328337,
+        "confusion_matrix": [
+          [
+            1306,
+            0
+          ],
+          [
+            1496,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "n": 2802
+      }
+    },
+    "Logistic Regression": {
+      "validation": {
+        "accuracy": 0.6962750716332379,
+        "precision": 0.6977869986168741,
+        "recall": 0.7105633802816902,
+        "f1": 0.7041172365666434,
+        "roc_auc": 0.7351930460312898,
+        "pr_auc": 0.7185286833656828,
+        "confusion_matrix": [
+          [
+            935,
+            437
+          ],
+          [
+            411,
+            1009
+          ]
+        ],
+        "threshold": 0.5200000000000004,
+        "n": 2792
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "accuracy": 0.707378223495702,
+        "precision": 0.7155110793423874,
+        "recall": 0.7049295774647887,
+        "f1": 0.7101809152181625,
+        "roc_auc": 0.7570255717981358,
+        "pr_auc": 0.7430718733596057,
+        "confusion_matrix": [
+          [
+            974,
+            398
+          ],
+          [
+            419,
+            1001
+          ]
+        ],
+        "threshold": 0.4500000000000003,
+        "n": 2792
+      },
+      "test": {
+        "accuracy": 0.6677373304782298,
+        "precision": 0.7051561365286856,
+        "recall": 0.6490641711229946,
+        "f1": 0.6759484859032371,
+        "roc_auc": 0.7200154981942659,
+        "pr_auc": 0.742220885256363,
+        "confusion_matrix": [
+          [
+            900,
+            406
+          ],
+          [
+            525,
+            971
+          ]
+        ],
+        "threshold": 0.4500000000000003,
+        "n": 2802
+      }
+    }
+  },
+  "assumptions": "Source labels and predictor availability are user-attested, not independently verified. Embargo uses response cap, not proven publication latency. Geographic and severity definitions may differ between countries."
+}

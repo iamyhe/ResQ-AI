@@ -1,6 +1,6 @@
 {
   "status": "verified_in_user_simulation",
-  "scope": "User-supplied Packet Tracer screenshots; final file included unchanged, not independently replayed. Static portal is separate from FastAPI.",
+  "scope": "User-supplied Packet Tracer screenshots; native final file retained in private submission archive, not independently replayed. Static portal is separate from FastAPI.",
   "file": "ResQ_AI_Network_Final.pkt",
   "sha256": "e7b30814ceaeaeb09184dd22ae4b39fdc84d6155ff932066800d99bcbca14532",
   "vlans": 7,
@@ -108,5 +108,6 @@
         "49_simulation"
       ]
     }
-  ]
+  ],
+  "file_availability": "Private submission archive only"
 }

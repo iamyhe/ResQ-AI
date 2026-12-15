@@ -1,0 +1,343 @@
+{
+  "decision_cases": [
+    {
+      "case": 1,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.10204023302928439,
+      "coverage": 96.2411680276314
+    },
+    {
+      "case": 1,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.10223397720407204,
+      "coverage": 96.2411680276314
+    },
+    {
+      "case": 2,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.7674770526587511,
+      "coverage": 50.97944774482722
+    },
+    {
+      "case": 2,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.7727590338869553,
+      "coverage": 50.97944774482722
+    },
+    {
+      "case": 3,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.7627609382972897,
+      "coverage": 46.11454625378635
+    },
+    {
+      "case": 3,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.7636367270595027,
+      "coverage": 46.11454625378635
+    },
+    {
+      "case": 4,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.6685598788083736,
+      "coverage": 56.88794767760239
+    },
+    {
+      "case": 4,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.6747787016707819,
+      "coverage": 56.88794767760239
+    },
+    {
+      "case": 5,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.13889669697942755,
+      "coverage": 52.20128247013618
+    },
+    {
+      "case": 5,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.14706712558253826,
+      "coverage": 52.20128247013618
+    },
+    {
+      "case": 6,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.18177269377007282,
+      "coverage": 98.21773481010989
+    },
+    {
+      "case": 6,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.1803503988894753,
+      "coverage": 98.21773481010989
+    },
+    {
+      "case": 7,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.13395441319518064,
+      "coverage": 49.88621339720623
+    },
+    {
+      "case": 7,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.17732914312654946,
+      "coverage": 49.88621339720623
+    },
+    {
+      "case": 8,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.19610505044939489,
+      "coverage": 98.3519148563906
+    },
+    {
+      "case": 8,
+      "requested": "traffic53",
+      "used": "workload45",
+      "score": 0.19610505044939489,
+      "coverage": 98.3519148563906
+    },
+    {
+      "case": 9,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.5506786027634488,
+      "coverage": 80.99630050241208
+    },
+    {
+      "case": 9,
+      "requested": "traffic53",
+      "used": "workload45",
+      "score": 0.5506786027634488,
+      "coverage": 80.99630050241208
+    },
+    {
+      "case": 10,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.3086122508736559,
+      "coverage": 97.78036447343078
+    },
+    {
+      "case": 10,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.327856199712031,
+      "coverage": 97.78036447343078
+    },
+    {
+      "case": 11,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.32619029057675536,
+      "coverage": 93.1488456893921
+    },
+    {
+      "case": 11,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.28343290996865805,
+      "coverage": 93.1488456893921
+    },
+    {
+      "case": 12,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.365574203605323,
+      "coverage": 47.03955525835356
+    },
+    {
+      "case": 12,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.3757358663209454,
+      "coverage": 47.03955525835356
+    },
+    {
+      "case": 13,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.33507619205471934,
+      "coverage": 98.78149109667768
+    },
+    {
+      "case": 13,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.3603321290937348,
+      "coverage": 98.78149109667768
+    },
+    {
+      "case": 14,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.2870229027357166,
+      "coverage": 85.35301279413572
+    },
+    {
+      "case": 14,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.25086929994705004,
+      "coverage": 85.35301279413572
+    },
+    {
+      "case": 15,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.4965572037117719,
+      "coverage": 95.02161327686403
+    },
+    {
+      "case": 15,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.49379892618709725,
+      "coverage": 95.02161327686403
+    },
+    {
+      "case": 16,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.31812861900327366,
+      "coverage": 59.939761074915864
+    },
+    {
+      "case": 16,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.3879231045648281,
+      "coverage": 59.939761074915864
+    },
+    {
+      "case": 17,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.7171817490825073,
+      "coverage": 46.04462875821604
+    },
+    {
+      "case": 17,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.6956451006058679,
+      "coverage": 46.04462875821604
+    },
+    {
+      "case": 18,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.26494395571654455,
+      "coverage": 44.57413903383931
+    },
+    {
+      "case": 18,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.29823858066295866,
+      "coverage": 44.57413903383931
+    },
+    {
+      "case": 19,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.2714313539145092,
+      "coverage": 87.94107826985544
+    },
+    {
+      "case": 19,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.3338182363207614,
+      "coverage": 87.94107826985544
+    },
+    {
+      "case": 20,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.7130823116845507,
+      "coverage": 91.22829168466066
+    },
+    {
+      "case": 20,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.6623996121766078,
+      "coverage": 91.22829168466066
+    },
+    {
+      "case": 21,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.48347747114699713,
+      "coverage": 45.084768814941526
+    },
+    {
+      "case": 21,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.4608000778713266,
+      "coverage": 45.084768814941526
+    },
+    {
+      "case": 22,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.8656615277538261,
+      "coverage": 50.05385752685114
+    },
+    {
+      "case": 22,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.8272639167312105,
+      "coverage": 50.05385752685114
+    },
+    {
+      "case": 23,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.09630855043459104,
+      "coverage": 54.178671443554464
+    },
+    {
+      "case": 23,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.12020816452679799,
+      "coverage": 54.178671443554464
+    },
+    {
+      "case": 24,
+      "requested": "workload45",
+      "used": "workload45",
+      "score": 0.2219135048083076,
+      "coverage": 55.213878890518906
+    },
+    {
+      "case": 24,
+      "requested": "traffic53",
+      "used": "traffic53",
+      "score": 0.23075884519927972,
+      "coverage": 55.213878890518906
+    }
+  ],
+  "invalid_requests": "passed",
+  "static_paths": "passed",
+  "remote_training": "blocked"
+}

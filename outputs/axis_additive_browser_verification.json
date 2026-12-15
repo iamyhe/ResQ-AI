@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Dark, logo, home accuracy",
+    "Page 0 Mission Control",
+    "Page 1 Data Intelligence",
+    "Page 2 AI Prediction Lab",
+    "Page 3 Neural Intelligence Lab",
+    "Page 4 Probability & Risk",
+    "Page 5 Fleet Optimization",
+    "Page 6 Network Control",
+    "Page 7 Emergency Simulator",
+    "Page 8 System Architecture",
+    "Page 9 Meet the Team",
+    "Page 10 Model Comparison",
+    "Page 11 Integrated Scenario",
+    "Page 12 R Intelligence",
+    "Page 13 System Diagnostics",
+    "Page 14 Research Center",
+    "Page 15 Business & Impact",
+    "ML selector and accuracy",
+    "Existing comparison tabs plus accuracy percent",
+    "Network original downloads/evidence plus ACL, FTP and NAT simulation",
+    "Original scenario form and result with added Decision Brief",
+    "Supervisor displayed alone",
+    "Business case calculator",
+    "Language toggle"
+  ],
+  "errors": []
+}

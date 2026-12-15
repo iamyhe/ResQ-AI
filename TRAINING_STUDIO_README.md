@@ -1,0 +1,15 @@
+# ResQ AI / YRM – Global Training Studio (optional competition add-on)
+
+Based on ResQ_AI_YRM_Workload_Research_Addon.zip. The original trained models, pages, OR, network files and academic deliverables are retained. This version adds a local-only experimental EMS training route and standalone page, linked from the topbar. It does NOT replace the Integrated Scenario prediction engine or transfer NYC optimization assumptions to other countries.
+
+## Run
+Extract separately, install requirements (including tzdata on Windows), launch START_WINDOWS.bat. Open http://127.0.0.1:8000/training_studio.html (or the Training Studio button). If using another port, use that port. The API is restricted to direct localhost; do not expose via a public proxy or disable security controls. Do not upload identifiable patient data. CSV only (UTF-8, comma-separated), maximum 25 MiB and 100,000 rows. No data or trained models are saved by the training endpoint. Evaluation JSON can be downloaded. Larger datasets require offline research training, not this demonstration route.
+
+## Schema
+Unique incident ID, timestamp at initial call, response duration (seconds or minutes). Optional initial region, numeric severity, call type and label validity flag. Map each field, supply source timezone (IANA), timestamp format, local delay definition and max response duration, and attest feature availability. Times are naive local; ambiguous or nonexistent DST times are excluded. No post-call predictors, patient identifiers or arbitrary target columns. Geographic and clinical definitions must be reviewed locally. At least 1,000 valid incidents, at least 7 days, both classes in every split. Temporal 70/15/15 target with ties at cutoffs kept together and duration-cap embargo. Preprocessing fitted on train only; thresholds and candidate selection on validation; selected model and majority baseline evaluated on holdout. Actual label reporting lag is not known; confirm it before relying on results. Repeated use of a holdout is exploratory. No guarantee of improvement or generalization to a new country.
+
+## Verification
+FastAPI TestClient: direct local training on a systematic extract of 20,154 real NYC 2025 incidents, duplicate ID rejection, missing attestation rejection, cross-origin/non-local rejection, health and original accuracy routes, and original Workload page. Browser JavaScript syntax checked with Node. Not tested in a graphical browser, Windows or Railway. The sample is not a fresh independent benchmark for NYC.
+
+## Traffic follow-up
+Matched 2026 retrospective comparison completed on 1,071,862 eligible incidents. Traffic53 accuracy 72.0133%, Workload45 72.0150%; traffic raises recall but lowers precision slightly. No new deployment; data source clock alignment and operational availability still require verification. Results are in frontend/traffic_research_results.json; sample Studio results in frontend/training_studio_sample_report.json. The new Studio trains a small independent generic classifier, not the 45/53-feature research engines.

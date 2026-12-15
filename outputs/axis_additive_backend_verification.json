@@ -1,0 +1,93 @@
+{
+  "saved_weight_parity": {
+    "MLP": {
+      "rows": 1650,
+      "max_abs_error_calls": 3.614241867921919e-05,
+      "mean_abs_error_calls": 3.4432559328761823e-06
+    },
+    "LSTM": {
+      "rows": 1650,
+      "max_abs_error_calls": 3.8746181218130005e-05,
+      "mean_abs_error_calls": 5.806255587810765e-06
+    }
+  },
+  "scenario_tests": [
+    {
+      "time": "2025-12-31T10:00",
+      "fleet": 120,
+      "capacity": 10,
+      "surge": 0,
+      "status": "pass",
+      "coverage": 65.80227973812902,
+      "min_coverage": 64.96975332863185,
+      "weighted_min_coverage": 6.046434709453184
+    },
+    {
+      "time": "2025-12-31T10:00",
+      "fleet": 90,
+      "capacity": 10,
+      "surge": 0,
+      "status": "pass",
+      "coverage": 49.35170980359677,
+      "min_coverage": 48.37147767562547,
+      "weighted_min_coverage": 6.046434709453184
+    },
+    {
+      "time": "2025-09-13T00:00",
+      "fleet": 15,
+      "capacity": 5,
+      "surge": 80,
+      "status": "pass",
+      "coverage": 3.9355048284176686,
+      "min_coverage": 2.845542557151322,
+      "weighted_min_coverage": 2.845542557151322
+    },
+    {
+      "time": "2026-01-01T00:00",
+      "fleet": 160,
+      "capacity": 20,
+      "surge": 0,
+      "status": "pass",
+      "coverage": 100.0,
+      "min_coverage": 100.0,
+      "weighted_min_coverage": 100.0
+    },
+    {
+      "time": "2025-12-12T16:00",
+      "fleet": 90,
+      "capacity": 10,
+      "surge": 40,
+      "status": "pass",
+      "coverage": 35.27687018274436,
+      "min_coverage": 34.56805660808644,
+      "weighted_min_coverage": 4.358505901929465
+    }
+  ],
+  "invalid_requests": "3 rejected with HTTP 422",
+  "diagnostics": {
+    "checks": {
+      "LightGBM": {
+        "status": "pass",
+        "detail": "0.3314565937750066"
+      },
+      "Original LSTM weights": {
+        "status": "pass",
+        "detail": "5"
+      },
+      "Original MLP weights": {
+        "status": "pass",
+        "detail": "5"
+      },
+      "Balanced MILP solver": {
+        "status": "pass",
+        "detail": "[10, 10, 10, 10, 10]"
+      },
+      "MILP solver": {
+        "status": "pass",
+        "detail": "[10, 10, 10, 10, 10]"
+      }
+    },
+    "Rscript": "Not detected; portable inference available",
+    "network": "Team Packet Tracer tests documented; not a live network check"
+  }
+}

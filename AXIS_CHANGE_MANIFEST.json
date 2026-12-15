@@ -1,0 +1,27 @@
+{
+  "original_archive": "ResQ_AI_YRM.zip",
+  "original_files": 497,
+  "unchanged_original_files": 490,
+  "modified_original_files": [
+    "ResQ_AI/README.md",
+    "ResQ_AI/backend/main.py",
+    "ResQ_AI/frontend/app.js",
+    "ResQ_AI/frontend/competition.js",
+    "ResQ_AI/frontend/index.html",
+    "ResQ_AI/frontend/integration.js",
+    "ResQ_AI/frontend/studio.js"
+  ],
+  "deleted_original_files": [],
+  "new_files": [
+    "ResQ_AI/AXIS_ADDITIONS.md",
+    "ResQ_AI/frontend/assets/yrm_vehicle_mark.png",
+    "ResQ_AI/frontend/axis_additions.css",
+    "ResQ_AI/frontend/axis_additions.js",
+    "ResQ_AI/outputs/axis_additive_backend_verification.json",
+    "ResQ_AI/outputs/axis_additive_browser_verification.json",
+    "ResQ_AI/outputs/axis_ml_verification.json",
+    "ResQ_AI/tests/test_axis_ml.py",
+    "ResQ_AI/AXIS_CHANGE_MANIFEST.json"
+  ],
+  "scope": "Original archive compared byte-for-byte; excludes generated Python caches."
+}

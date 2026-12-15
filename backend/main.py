@@ -11,7 +11,33 @@ from pydantic import BaseModel, Field
 from typing import Literal
 from datetime import datetime
 ROOT=Path(__file__).resolve().parents[1]; O=ROOT/'outputs'; M=ROOT/'models'
-app=FastAPI(title='ResQ AI / YRM',version='8.0',description='Retrospective academic decision-support API. Not a real dispatch service.')
+app=FastAPI(title='ResQ AI / YRM',version='9.0',description='Retrospective academic decision-support API. Not a real dispatch service.')
+# Complete academic archive requires restricted deployment access.
+import os as _os, base64 as _base64, secrets as _secrets
+from starlette.responses import JSONResponse as _JSONResponse
+@app.middleware('http')
+async def protected_deployment(request, call_next):
+    flag = _os.getenv('RESQ_PROTECTED_DEPLOYMENT')
+    protected = flag == '1' or (flag != '0' and bool(_os.getenv('WEBSITE_SITE_NAME') or _os.getenv('WEBSITE_INSTANCE_ID')))
+    if not protected or request.url.path == '/api/health':
+        return await call_next(request)
+    password = _os.getenv('RESQ_DEMO_PASSWORD', '')
+    if len(password) < 12:
+        return _JSONResponse({'detail':'Protected demo not configured. Set RESQ_DEMO_PASSWORD (at least 12 characters).'}, status_code=503)
+    user = _os.getenv('RESQ_DEMO_USER', 'resq')
+    try:
+        scheme, token = request.headers.get('authorization', '').split(' ', 1)
+        supplied = _base64.b64decode(token, validate=True)
+        authorized = scheme.lower() == 'basic' and _secrets.compare_digest(supplied, (user + ':' + password).encode())
+    except (ValueError, UnicodeError):
+        authorized = False
+    if not authorized:
+        return _JSONResponse({'detail':'Sign in to the private ResQ AI demonstration.'}, status_code=401, headers={'WWW-Authenticate':'Basic realm="ResQ AI private demo"'})
+    request.state.resq_demo_authenticated = True
+    response = await call_next(request)
+    response.headers['Cache-Control'] = 'private, no-store'
+    return response
+
 @lru_cache
 def read_json(name): return json.loads((O/name).read_text())
 @lru_cache
@@ -28,9 +54,13 @@ class Fleet(BaseModel):
     capacity:int=Field(ge=5,le=20)
     surge:float=Field(ge=0,le=80)
 @app.get('/api/health')
-def health(): return {'status':'ready','mode':'historical research','version':'8.0'}
+def health(): return {'status':'ready','mode':'historical research','version':'9.0'}
 @app.get('/api/models')
 def models():return {'classification':read_json('ml_results.json'),'forecast':read_json('forecast_results.json')}
+@app.get('/api/ml/accuracy')
+def ml_accuracy():
+    m=read_json('ml_results.json')
+    return {'selected':m['selected'],'selection':m['selection'],'threshold':0.5,'split_counts':m['split_counts'],'models':{n:{s:{'accuracy':v[s]['accuracy'],'confusion_matrix':v[s]['confusion_matrix']} for s in ('valid','test')} for n,v in m['models'].items()}}
 @app.get('/api/audit')
 def audit():return read_json('audit.json')
 @app.post('/api/predict')
@@ -60,7 +90,7 @@ def network():return json.loads((ROOT/'frontend/network/inspection.json').read_t
 
 
 # V7: actual inference -> capacity risk -> constrained single-shift planning.
-from . import r_engine
+from . import r_engine, extended_analytics
 from fastapi.responses import FileResponse
 import os, shutil, subprocess
 from datetime import timedelta
@@ -69,7 +99,7 @@ class Scenario(BaseModel):
     fleet:int=Field(default=120,ge=15,le=160)
     capacity:int=Field(default=10,ge=5,le=20)
     surge:float=Field(default=0,ge=0,le=80)
-    engine:Literal['portable','R']='portable'
+    engine:Literal['portable','R','extended']='portable'
 
 def rscript_path():
     candidate=os.environ.get('RESQ_RSCRIPT') or shutil.which('Rscript')
@@ -92,7 +122,7 @@ def scenario(s:Scenario):
     i=s.incident
     if i.time.tzinfo is not None:raise HTTPException(422,'Use historical NYC local clock without a timezone offset')
     t=pd.Timestamp(i.time.replace(hour=(i.time.hour//8)*8,minute=0,second=0,microsecond=0))
-    try: rows=r_engine.forecast(t)
+    try: rows=extended_analytics.forecast(t) if s.engine=='extended' else r_engine.forecast(t)
     except ValueError as e:raise HTTPException(422,str(e))
     if s.engine=='R':
         actual=original_r(t); mapping={r['borough']:r['forecast_calls'] for r in actual}
@@ -105,7 +135,7 @@ def scenario(s:Scenario):
         raw=load(MODELS[i.model]).predict(prep.transform(x),pred_contrib=True)
         v=np.asarray(raw.toarray() if hasattr(raw,'toarray') else raw).ravel(); names=prep.get_feature_names_out(); order=np.argsort(np.abs(v[:-1]))[::-1][:6]
         result['contributions']=[{'feature':str(names[j]),'raw_margin':float(v[j])} for j in order]; result['base_margin']=float(v[-1]);result['total_margin']=float(v.sum())
-    r=pd.read_csv(O/'risk_groups.csv').set_index(['borough','shift']); demand=np.array([q['forecast_calls']*(1+s.surge/100) for q in rows]); w=np.array([r.loc[(q['borough'],q['shift']),'weight'] for q in rows]); sh=np.array([q['shift'] for q in rows]); m=solver(); methods=[]
+    r=(extended_analytics.frame('risk_groups.csv') if s.engine=='extended' else pd.read_csv(O/'risk_groups.csv')).set_index(['borough','shift']); demand=np.array([q['forecast_calls']*(1+s.surge/100) for q in rows]); w=np.array([r.loc[(q['borough'],q['shift']),'weight'] for q in rows]); sh=np.array([q['shift'] for q in rows]); m=solver(); methods=[]
     for method in ['Equal','Proportional','Greedy','Standard MILP','MILP','Balanced MILP']:
         if method=='Balanced MILP': a,floor=m.solve_balanced(demand,w,sh,A=s.fleet,c=s.capacity)
         else: a=m.solve(demand,w,sh,method,A=s.fleet,c=s.capacity); floor=None
@@ -113,7 +143,7 @@ def scenario(s:Scenario):
         metrics['optimal_equity_floor']=None if floor is None else 100*floor
         metrics['minimum_borough_coverage']=float(100*np.min(np.divide(np.minimum(demand,s.capacity*a),demand,out=np.ones_like(demand),where=demand>0)))
         methods.append(dict(method=method,**metrics,allocation=[dict(borough=q['borough'],shift=q['shift'],units=int(u),demand=float(d),shortage=float(max(0,d-s.capacity*u)),historical_weight=float(wt),coverage=float(100*min(d,s.capacity*u)/d if d else 100),allocated_capacity=int(s.capacity*u)) for q,u,d,wt in zip(rows,a,demand,w)]))
-    return dict(shift_start=t.isoformat(),history_cutoff=(t-pd.Timedelta(hours=8)).isoformat(),engine='Original R / Keras' if s.engine=='R' else 'Original R-trained Keras weights / NumPy inference',incident=result,forecast=rows,methods=methods,scope='Historical rolling next-shift replay; no target actuals used. Incident score separate from historical OR weights. Risk uses unmodified forecast and assumed reference capacity; surge applies to OR demand only.',recommended_method='Balanced MILP',allocation_policy='Maximize minimum borough coverage first, then minimize weighted shortage at that floor. Original five methods retained for comparison.',constraints=dict(budget=s.fleet,capacity=s.capacity,cell_min=3,cell_max=60,shift_max=160))
+    return dict(shift_start=t.isoformat(),history_cutoff=(t-pd.Timedelta(hours=8)).isoformat(),engine=('Extended '+extended_analytics.read('forecast_results.json')['selected']+' / stored one-shift forecast' if s.engine=='extended' else 'Original R / Keras' if s.engine=='R' else 'Original R-trained Keras weights / NumPy inference'),incident=result,forecast=rows,methods=methods,scope='Historical rolling next-shift replay; no target actuals used as model inputs. Incident score separate from historical OR weights. Risk uses unmodified forecast and assumed reference capacity; surge applies to OR demand only.'+(' Extended replay uses forecasts from models selected and risk dispersion estimated on 2025 validation; 2025 examples are retrospective demonstrations.' if s.engine=='extended' else ''),recommended_method='Balanced MILP',allocation_policy='Maximize minimum borough coverage first, then minimize weighted shortage at that floor. Original five methods retained for comparison.',constraints=dict(budget=s.fleet,capacity=s.capacity,cell_min=3,cell_max=60,shift_max=160))
 
 @app.get('/api/r/forecast/{date}')
 def r_forecast(date:str,shift:Literal['Night','Morning','Evening']='Night',model:Literal['MLP','LSTM']='LSTM'):
@@ -144,4 +174,11 @@ def options():return {'call_types':[str(x) for x in load('initial_preprocessor.j
 
 app.mount('/research/r',StaticFiles(directory=r_engine.R/'outputs'),name='r_outputs')
 app.mount('/research/docs',StaticFiles(directory=ROOT/'deliverables'),name='deliverables')
+from backend.workload_api import router as workload_router
+app.include_router(workload_router)
+from backend.training_studio import router as training_router
+app.include_router(training_router)
+from backend.decision_center import router as decision_router
+app.include_router(decision_router)
+app.include_router(extended_analytics.router)
 app.mount('/',StaticFiles(directory=ROOT/'frontend',html=True),name='frontend')

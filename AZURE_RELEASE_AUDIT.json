@@ -1,0 +1,35 @@
+{
+  "base": "ResQ_AI_YRM_Final_Deployment.zip",
+  "target": "Azure App Service Linux Python 3.13",
+  "unchanged_count": 558,
+  "changed": [
+    "DEPLOYMENT.md",
+    "Dockerfile",
+    "FINAL_RELEASE.md",
+    "GITHUB_UPLOAD.md",
+    "README.md",
+    "START_COMPETITION.bat",
+    "START_WINDOWS.bat",
+    "backend/main.py",
+    "requirements.txt",
+    "tests/test_deployment.py"
+  ],
+  "added_before_audit": [
+    "requirements-research.txt",
+    "startup.sh"
+  ],
+  "removed": [],
+  "frontend_models_data_identical": true,
+  "tests_passed": [
+    "48 original decision cases",
+    "48 extended decision cases",
+    "corpus counts and forecast/OR checks",
+    "Azure environment auto-protection; auth and cross-origin rejection; training demo (20154 rows)",
+    "startup.sh syntax and live Uvicorn HTTP smoke test"
+  ],
+  "limitations": [
+    "Azure subscription/repository not connected; no actual deployment or Docker build",
+    "historic academic evidence requires private repo and consent; native PKT excluded in base",
+    "raw EMS archives separate; no new full training; native R/Packet Tracer not installed on cloud"
+  ]
+}

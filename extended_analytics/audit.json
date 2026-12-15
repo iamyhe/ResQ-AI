@@ -1,0 +1,42 @@
+{
+  "years": [
+    {
+      "year": 2022,
+      "raw": 1583531,
+      "demand_eligible": 1583525,
+      "response_eligible": 1512749,
+      "delayed": 509292
+    },
+    {
+      "year": 2023,
+      "raw": 1617839,
+      "demand_eligible": 1617833,
+      "response_eligible": 1531056,
+      "delayed": 579752
+    },
+    {
+      "year": 2024,
+      "raw": 1630447,
+      "demand_eligible": 1630440,
+      "response_eligible": 1526575,
+      "delayed": 659210
+    },
+    {
+      "year": 2025,
+      "raw": 1612273,
+      "demand_eligible": 1612266,
+      "response_eligible": 1492549,
+      "delayed": 708279
+    },
+    {
+      "year": 2026,
+      "raw": 1204552,
+      "demand_eligible": 1204551,
+      "response_eligible": 1071862,
+      "delayed": 598885
+    }
+  ],
+  "total_raw": 7648642,
+  "source": "Corrected EMS archives; misnamed 2023 file verified by actual dates",
+  "eligible_response_rule": "Y flag, >0 and <=14400 seconds; delay >600 seconds"
+}

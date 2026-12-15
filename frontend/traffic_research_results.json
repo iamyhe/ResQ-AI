@@ -1,0 +1,122 @@
+{
+  "traffic_audit": {
+    "files": 34,
+    "bins": 115636,
+    "readings_after_source_filter": 25834603,
+    "calendar_bins": 120600
+  },
+  "method": "Same chronological training sample (every fourth eligible row) and settings as frozen workload45, train 2024\u2013Sep 2025, validation Oct\u2013Dec 2025. Lag2 hour aggregate ends >=1 nominal hour before incident. Both source timestamps floating, assumed same NYC local wall clock; DST transition day and next excluded from traffic context; reporting latency not verified. 2026 retrospective, previously evaluated. Workload and geography assumptions inherited. No live dispatch use.",
+  "training_n": 663212,
+  "validation_traffic_lag2_coverage": 0.971303061079623,
+  "models": {
+    "workload45": {
+      "validation": {
+        "accuracy": 0.7245274055630181,
+        "recall": 0.6780682369428125,
+        "precision": 0.7534272008049205,
+        "f1": 0.7137641381775475,
+        "roc_auc": 0.7968813477678744,
+        "pr_auc": 0.8031728038419754,
+        "confusion_matrix": [
+          [
+            139575,
+            41171
+          ],
+          [
+            59728,
+            125802
+          ]
+        ],
+        "threshold": 0.5150000000000002,
+        "n": 366276
+      },
+      "test_2026": {
+        "accuracy": 0.7201496088115821,
+        "precision": 0.7620255605617012,
+        "recall": 0.7257937667498768,
+        "f1": 0.7434685002501508,
+        "roc_auc": 0.791330228353665,
+        "pr_auc": 0.8251524569436283,
+        "confusion_matrix": [
+          [
+            337234,
+            135743
+          ],
+          [
+            164218,
+            434667
+          ]
+        ],
+        "threshold": 0.5150000000000002,
+        "n": 1071862
+      }
+    },
+    "traffic53": {
+      "validation": {
+        "accuracy": 0.7247130579126123,
+        "recall": 0.6957203686735299,
+        "precision": 0.7441526620737368,
+        "f1": 0.7191219688844938,
+        "roc_auc": 0.7966251333924812,
+        "pr_auc": 0.8028867282907284,
+        "confusion_matrix": [
+          [
+            136368,
+            44378
+          ],
+          [
+            56453,
+            129077
+          ]
+        ],
+        "threshold": 0.4950000000000002,
+        "n": 366276
+      },
+      "best_iteration": 63,
+      "test_2026": {
+        "accuracy": 0.720132815604994,
+        "precision": 0.7505129167867942,
+        "recall": 0.7476343538408876,
+        "f1": 0.7490708698565338,
+        "roc_auc": 0.7911919755358772,
+        "pr_auc": 0.8250548432565306,
+        "confusion_matrix": [
+          [
+            324136,
+            148841
+          ],
+          [
+            151138,
+            447747
+          ]
+        ],
+        "threshold": 0.4950000000000002,
+        "n": 1071862
+      }
+    }
+  },
+  "selected_by_validation_accuracy": "traffic53",
+  "test_2026_status": "Completed in follow-up; retrospective comparison on previously inspected 2026 period.",
+  "deployment_status": "Research only; neither candidate replaces the existing Integrated Scenario model.",
+  "test_2026_traffic_lag2_coverage": 0.9356437675745571,
+  "test_audit": {
+    "2025": {
+      "source": "ResQ_AI_Extended_Dataset/EMS_2025.csv",
+      "raw": 1612273,
+      "valid_geo": 1612266,
+      "valid_label": 1492549,
+      "positive_rate": 0.4745432143266318,
+      "id_min": 80934777,
+      "id_max": 83116190
+    },
+    "2026": {
+      "source": "EMS_2026/EMS_2026.csv",
+      "raw": 1204552,
+      "valid_geo": 1204551,
+      "valid_label": 1071862,
+      "positive_rate": 0.5587333070861734,
+      "id_min": 82997026,
+      "id_max": 84550510
+    }
+  }
+}

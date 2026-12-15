@@ -1,0 +1,126 @@
+{
+  "period": "Q4 2025 validation, not fresh test",
+  "scope": "Scores uncalibrated; confidence bands describe score extremity, not clinical certainty. Borough analysis is descriptive and not a fairness certification.",
+  "models": {
+    "workload45": {
+      "n": 366276,
+      "accuracy": 0.7245274055630181,
+      "brier": 0.18346951342625392,
+      "borough": {
+        "BRONX": {
+          "n": 84471,
+          "accuracy": 0.7370813652022588,
+          "recall": 0.7418635943150281,
+          "precision": 0.780370214742243
+        },
+        "BROOKLYN": {
+          "n": 104910,
+          "accuracy": 0.7285196835382709,
+          "recall": 0.640392267716193,
+          "precision": 0.7114799246267575
+        },
+        "MANHATTAN": {
+          "n": 83869,
+          "accuracy": 0.7301863620646485,
+          "recall": 0.6930986206421702,
+          "precision": 0.7653842254663422
+        },
+        "QUEENS": {
+          "n": 76343,
+          "accuracy": 0.7028935200345807,
+          "recall": 0.6700328680988901,
+          "precision": 0.7611471861471861
+        },
+        "STATEN ISLAND": {
+          "n": 16683,
+          "accuracy": 0.7064077204339747,
+          "recall": 0.4258566978193146,
+          "precision": 0.6928535225544855
+        }
+      },
+      "score_bands": [
+        {
+          "low": 0.25,
+          "high": 0.75,
+          "retained_fraction": 0.4728128515108825,
+          "retained_accuracy": 0.8390634022404435,
+          "review_n": 193096
+        },
+        {
+          "low": 0.3,
+          "high": 0.7,
+          "retained_fraction": 0.5867842828904979,
+          "retained_accuracy": 0.8145771780853787,
+          "review_n": 151351
+        },
+        {
+          "low": 0.35,
+          "high": 0.65,
+          "retained_fraction": 0.6940285467789318,
+          "retained_accuracy": 0.7922000267499587,
+          "review_n": 112070
+        }
+      ]
+    },
+    "traffic53": {
+      "n": 366276,
+      "accuracy": 0.7247130579126123,
+      "brier": 0.1836131375322936,
+      "borough": {
+        "BRONX": {
+          "n": 84471,
+          "accuracy": 0.7371050419670656,
+          "recall": 0.760386006223194,
+          "precision": 0.7698873917023225
+        },
+        "BROOKLYN": {
+          "n": 104910,
+          "accuracy": 0.7276808693165571,
+          "recall": 0.6555915545021636,
+          "precision": 0.703125
+        },
+        "MANHATTAN": {
+          "n": 83869,
+          "accuracy": 0.7308779167511238,
+          "recall": 0.7087512336186913,
+          "precision": 0.7575928560914578
+        },
+        "QUEENS": {
+          "n": 76343,
+          "accuracy": 0.7040462124883748,
+          "recall": 0.688967751155147,
+          "precision": 0.7520929748843014
+        },
+        "STATEN ISLAND": {
+          "n": 16683,
+          "accuracy": 0.7068872504945154,
+          "recall": 0.45981308411214955,
+          "precision": 0.6748971193415638
+        }
+      },
+      "score_bands": [
+        {
+          "low": 0.25,
+          "high": 0.75,
+          "retained_fraction": 0.47373292271401896,
+          "retained_accuracy": 0.8383270803437127,
+          "review_n": 192759
+        },
+        {
+          "low": 0.3,
+          "high": 0.7,
+          "retained_fraction": 0.5866204719937971,
+          "retained_accuracy": 0.8146836385637494,
+          "review_n": 151411
+        },
+        {
+          "low": 0.35,
+          "high": 0.65,
+          "retained_fraction": 0.6936818137142483,
+          "retained_accuracy": 0.7915294062083053,
+          "review_n": 112197
+        }
+      ]
+    }
+  }
+}

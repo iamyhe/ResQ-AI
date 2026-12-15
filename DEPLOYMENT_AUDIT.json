@@ -1,0 +1,61 @@
+{
+  "data_audit_totals": {
+    "raw": 7648642,
+    "demand_eligible": 7648615,
+    "response_eligible": 7134791
+  },
+  "classification_metrics_recomputed_from_saved_confusion_matrices": {
+    "workload45": {
+      "accuracy": 0.7201496088115821,
+      "recall": 0.7257937667498768,
+      "precision": 0.7620255605617012,
+      "f1": 0.7434685002501508,
+      "n": 1071862,
+      "roc_auc_saved": 0.791330228353665
+    },
+    "traffic53": {
+      "accuracy": 0.720132815604994,
+      "recall": 0.7476343538408876,
+      "precision": 0.7505129167867942,
+      "f1": 0.7490708698565338,
+      "n": 1071862,
+      "roc_auc_saved": 0.7911919755358772
+    }
+  },
+  "traffic_source_readings_saved": 25834603,
+  "or_coverage_recomputed": {
+    "Balanced MILP": 75.41058867578043,
+    "Equal": 67.49817981970045,
+    "Greedy": 74.2758920128745,
+    "MILP": 74.2758920128745,
+    "Proportional": 75.90471470282287,
+    "Standard MILP": 74.5263587843105
+  },
+  "balanced_weighted_shortage_reduction_vs_equal_percent": 24.507724556576072,
+  "forecast_selection": "LSTM by validation MAE",
+  "same_original_files": 550,
+  "modified_original_files": [
+    "FINAL_RELEASE.md",
+    "GITHUB_UPLOAD.md",
+    ".gitignore",
+    "README.md",
+    "backend/main.py",
+    "backend/training_studio.py",
+    "frontend/integration.js",
+    "frontend/training_studio.html",
+    "frontend/network-data.js",
+    "frontend/network/inspection.json"
+  ],
+  "excluded_from_deploy_only": [
+    "frontend/network/ResQ_AI_Network_Final.pkt"
+  ],
+  "largest_file_bytes": 4365102,
+  "largest_file": "docs/V5_Archived_Standalone.html",
+  "tests": {
+    "original_and_extended_scenario_combinations": 96,
+    "protected_cloud_training_demo_raw_rows": 20154,
+    "protected_cloud_training_demo_eligible_rows": 18678,
+    "auth_gate_and_cross_origin": "passed"
+  },
+  "limits": "Saved metrics audited, no new full raw-data training or prospective validation. Docker build and Railway/Windows not executed; repository remote not accessible. Private repo and credential review required."
+}

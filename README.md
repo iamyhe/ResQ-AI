@@ -1,9 +1,16 @@
-## Live Demo.
+# ResQ AI | YRM Team — Competition
 
-[Launch ResQ AI](https://resq-ai-production-e9042f14.up.railway.app)
+**Competition supervisor: Eng. Maha Samir El Sayed.**
 
-[Interactive API Documentation](https://resq-ai-production-e9042f14.up.railway.app/docs)
-# ResQ AI | YRM Team
+## Live Deployment
+
+- **Live Azure Web App (HTTPS):** https://resq-ai-yrm.azurewebsites.net
+- **Health Check:** https://resq-ai-yrm.azurewebsites.net/api/health
+- Hosted on Microsoft Azure App Service (Linux, Python 3.13) serving both the FastAPI backend and interactive frontend on a single HTTPS origin. Remote Training Studio execution remains blocked (`403`) and native `.pkt` files are excluded (`404`).
+
+[Start here — Microsoft Azure deployment guide](DEPLOYMENT.md) · [Research results and release notes](FINAL_RELEASE.md)
+
+Run `.\START_COMPETITION.bat` on Windows and open http://127.0.0.1:8011. Decision Center, Business & Impact and Global Training Studio are visible in the COMPETITION navigation. Original academic evidence and the original benchmark are retained.
 
 **Historical emergency response intelligence and resource optimization.**
 
@@ -17,10 +24,10 @@ ResQ AI combines an initial-call delay classifier, demand forecasts, constrained
 
 | Track | Result |
 |---|---|
-| Data | 3,242,706 eligible demand records; 3,019,124 eligible response records |
-| Machine learning | LightGBM selected by validation ROC-AUC |
-| Forecasting | Python GRU selected by validation MAE; original R/Keras LSTM selected in its separate experiment |
-| Operations research | SciPy HiGHS MILP, matched baselines, 110-day strict day-ahead backtest |
+| Data | 7,648,642 raw extended EMS records (2022–Sep 2026); original core cohort (2024–2025): 3,242,706 eligible demand and 3,019,124 eligible response records |
+| Machine learning | 45/53-feature LightGBM: 72.01% retrospective 2026 accuracy; traffic-aware recall 74.76%; original benchmark retained |
+| Forecasting | Extended Python LSTM selected by 2025 validation MAE; original GRU and R/Keras experiments retained as reference |
+| Operations research | SciPy HiGHS MILP; six policies, 819 retrospective shifts in 2026; original 110-day benchmark retained |
 | Networks | 7 VLANs, 6 DHCP pools, documented team simulation tests |
 
 ## Run locally (Windows)
@@ -51,14 +58,28 @@ Run verification: `python tests/test_v8.py` in the configured environment.
 
 ## Data and reproducibility
 
-Source: NYC Open Data, EMS Incident Dispatch Data (76xm-jjuj), 2024–2025. The two team-supplied CSV copies differ; the OR archive copy is the canonical unified audit input. See `outputs/audit_comparison.json`. Raw source CSV is not redistributed; aggregate inputs, saved models and results support the local application. The original data is needed for full training reproduction. `originals/` preserves original research implementations; `r_artifacts/` preserves original R evidence. The app does not require native R for portable saved-weight inference.
+Sources: NYC Open Data, EMS Incident Dispatch Data (76xm-jjuj), 2022–Sep 2026, and DOT Traffic Speeds (i4gi-tjb9). Original benchmark: 2024–2025. The two team-supplied CSV copies differ; the OR archive copy is the canonical unified audit input. See `outputs/audit_comparison.json`. Raw source CSV is not redistributed; aggregate inputs, saved models and results support the local application. The original data is needed for full training reproduction. `originals/` preserves original research implementations; `r_artifacts/` preserves original R evidence. The app does not require native R for portable saved-weight inference.
 
 ## Publication and safety
 
-The full submission archive includes the native Packet Tracer file, which retains lab credentials. Git ignores `*.pkt` by default; do not force-add it before rotating credentials and checking redistribution permissions. The simulation remains separate from FastAPI. The project contains student names, identifiers and course materials derived from team work; keep the repository private unless the team and instructors consent to public release. See `GITHUB_UPLOAD.md` for safe publication steps. GitHub Pages cannot run this Python backend.
+The separate private submission archive includes the native Packet Tracer file, which retains lab credentials. This deployment archive omits that file. Git ignores `*.pkt` by default; do not force-add it before rotating credentials and checking redistribution permissions. The simulation remains separate from FastAPI. The project contains student names, identifiers and course materials derived from team work; keep the repository private unless the team and instructors consent to public release. See `GITHUB_UPLOAD.md` for safe publication steps. GitHub Pages cannot run this Python backend.
 
 ## Team
 
 Yasmin Hossam Eldin Abdelsalam • Rawan Mohsen Elsawy • Mennatalla Mohamed Saeed
 
-Academic supervision: Dr. Mostafa Mohamed Mostafa, Eng. Shadwa Adel Mohamed, Eng. Eman Gabr Barakat, Eng. Nouran Faisal Said, Eng. Maha Samir El Sayed.
+AXIS competition project supervisor: Eng. Maha Samir El Sayed. Original academic deliverables are preserved unchanged.
+
+## Extended analytics (2022–September 2026)
+
+- Re-audited all 7,648,642 raw records from the corrected archives; 7,648,615 eligible demand records and 7,134,791 eligible response records. Verified year, expected count and unique incident IDs across all files.
+- Retrained Python KNN, MLP, LSTM and GRU on borough-shift aggregates from 2022–2024; 2025 validation selected LSTM (MAE 18.75). 2026 retrospective MAE 19.99 calls, RMSE 28.51, WAPE 6.80%. Existing R/Keras artifacts and original Python benchmark preserved; not retrained in R.
+- Recomputed training-only historical delay risk/weights and reference capacities. Forecast-risk dispersion fit on 2025 validation. Replay of 2025 cases is retrospective, since model selection and risk dispersion use 2025.
+- Tested six allocation policies on 819 shifts of 2026 with fixed assumed budget 120 ambulance-shifts and 10 calls per ambulance-shift. Balanced MILP coverage 75.41%, Equal 67.50%, Proportional 75.90%. Balanced weighted shortage 24.51% lower than Equal. Balanced optimizes minimum *forecast* coverage first, not realized coverage.
+- Both Decision Center and Integrated Scenario default to extended stored forecasts; original forecast engine remains selectable. Each run solves OR again. Source score remains independent of historical allocation weights. For live deployment, data availability, latency and external validation are required.
+- Original 2024–2025 EDA/interactive probability/daily OR panels and business cost calculator remain as clearly identified reference benchmarks. New extended evidence tables are shown separately on the respective pages. All results are modeled, not actual dispatch or response-time improvements.
+- Reproduction: `python scripts/08_extended_analytics.py PATH_TO_EMS_ZIPS` (requires PyTorch and original corrected archives). The application uses the saved forecasts, so rerunning training or uploading raw archives is not required for the demo.
+
+### Azure deployment
+
+Use Linux Azure App Service, Python 3.13, startup command `sh startup.sh` and `requirements.txt` (pinned runtime). For full local research, use `requirements-research.txt`. See [DEPLOYMENT.md](DEPLOYMENT.md) for settings and privacy requirements.

@@ -20,3 +20,13 @@ desktop.ini
 # The native Packet Tracer file contains lab credentials.
 # Keep locally; share privately with instructors, or rotate credentials before including it.
 *.pkt
+**/*.pkt
+
+# Local demo datasets and raw source data (do not publish)
+demo_data/
+data_sources/
+
+# Raw source archives and ZIP packages stay outside the repository
+*.zip
+**/*.zip
+EMS_20*.csv
